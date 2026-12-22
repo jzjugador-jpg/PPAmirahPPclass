@@ -1,0 +1,893 @@
+<!--META
+titulo: Clase 5 · La primera reunión completa (Edición visual extendida)
+tema: repaso integrador (apertura, calma, contacto, cargo, evidencia, expectativas, proceso en la corte, próxima fecha, recordatorios por mensaje), mapa visual de sala, matriz de decisión, línea de tiempo, simulador en vivo de 10 pasos, progreso antes/después
+nivel: A1
+edad: adulta
+duracion: 60
+personaje: ninguno
+serie: Amirah · español para defensa pública (5 de 5)
+mecanicas: consola de sesion, bilingüe EN/ES, fotos, gráficos SVG interactivos (mapa de sala, embudo de evidencia, línea de tiempo, radar/barras de progreso), checklist de recuperación, drill integrador, simulaciones completas, simulador en vivo de 10 pasos con reconocimiento de voz y modo vertical, guion de bolsillo
+tarea_pdf: no
+-->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amirah · Clase 5 (Edición Visual)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBFBF8; --ink:#16202B; --ink-soft:#5D6E7C; --rule:#DDE4EA;
+  --mark:#1B8256; --mark-soft:#E8F3ED;
+  --gain:#B5651D; --gain-soft:#FAEFE3;
+  --no:#B03A2E;   --no-soft:#FBEBE9;
+  --cool:#2C5F8A; --cool-soft:#E7EFF6;
+  --wood:#6B4423; --brass:#D8B46A;
+  --head:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Literata',Georgia,serif;
+  --hand:'Caveat',cursive;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.5;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--cool);outline-offset:3px;border-radius:6px}
+
+.bar{display:flex;align-items:center;gap:12px;padding:10px 22px;border-bottom:1px solid var(--rule);font-family:var(--head);font-size:15px;flex-wrap:wrap}
+.bar .who{font-weight:800}
+.bar .who small{font-weight:500;color:var(--ink-soft);margin-left:6px}
+.bar .sp{flex:1}
+.clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;min-width:64px;text-align:right}
+.clock.late{color:var(--no)}
+.pill{border:1px solid var(--rule);background:#fff;border-radius:999px;padding:5px 12px;font-family:var(--head);font-size:14px}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:5px 11px;font-family:var(--head);font-size:14px;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+main{flex:1;overflow:auto;display:flex;justify-content:center;position:relative}
+.slide{display:none;width:100%;max-width:1120px;padding:28px 38px 40px}
+.slide:first-child:not([data-init]){display:block !important}
+.slide.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+.kicker{font-family:var(--head);font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.kicker .min{background:var(--rule);border-radius:4px;padding:1px 7px;letter-spacing:0;text-transform:none}
+.kicker .extra{background:var(--gain-soft);color:var(--gain);border-radius:4px;padding:1px 7px}
+h2{font-family:var(--head);font-weight:800;line-height:1.08;margin:0 0 14px;letter-spacing:-.01em;font-size:40px}
+.lead{font-size:20px;color:var(--ink-soft);max-width:820px;margin:0 0 16px}
+
+body.lang-en .es{display:none}
+body.lang-es .en{display:none}
+body.lang-both h2 .es{display:block;font-size:.5em;color:var(--ink-soft);font-weight:600;margin-top:6px}
+body.lang-both p .es,body.lang-both li .es,body.lang-both .note .es{display:block;font-style:italic;color:var(--ink-soft);font-size:.88em}
+
+.phrases{display:grid;gap:10px;margin:8px 0 16px}
+.ph{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:12px;padding:10px 16px}
+.ph .say{grid-row:span 2;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--cool-soft);color:var(--cool);font-size:16px;display:grid;place-items:center}
+.ph .t{font-family:var(--head);font-weight:700;font-size:24px;line-height:1.15}
+.ph .t b{color:var(--gain)}
+.ph .g{color:var(--ink-soft);font-size:16px}
+.ph .g .pr{font-family:var(--hand);font-size:22px;color:var(--gain);margin-left:10px}
+body.hide-gloss .g{visibility:hidden}
+.ph.key{border-color:var(--gain);background:var(--gain-soft)}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.card h3{font-family:var(--head);font-size:20px;margin:0 0 6px}
+.card.mark{background:var(--mark-soft);border-color:#bfdccb}
+.card.no{background:var(--no-soft);border-color:#ecc6c1}
+.card.cool{background:var(--cool-soft);border-color:#c7d8e7}
+.card.gain{background:var(--gain-soft);border-color:#e6cfb5}
+.note{border-left:4px solid var(--gain);padding:8px 14px;background:var(--gain-soft);border-radius:0 8px 8px 0;margin:14px 0;font-size:18px}
+.note.cool{border-color:var(--cool);background:var(--cool-soft)}
+.note.no{border-color:var(--no);background:var(--no-soft)}
+.note.mark{border-color:var(--mark);background:var(--mark-soft)}
+.hand{font-family:var(--hand);font-size:26px;color:var(--gain)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;padding:9px 16px;font-family:var(--head);font-size:16px}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--rule)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.credit{font-family:var(--head);font-size:11px;color:rgba(255,255,255,.75);position:absolute;right:10px;bottom:8px;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+
+.photo{position:relative;border-radius:16px;overflow:hidden;background-color:#26313c;background-size:cover;background-position:center;min-height:280px;color:#fff}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,20,.05) 25%,rgba(10,15,20,.85))}
+.photo .cap{position:absolute;left:18px;right:18px;bottom:24px}
+.photo .tag{display:inline-block;font-family:var(--mono);font-size:12px;letter-spacing:.08em;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.25);padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.photo .ttl{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.12}
+
+/* recall */
+.recall{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+.recall .photo{min-height:430px}
+.evtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.evtags span{font-family:var(--head);font-size:14px;padding:3px 10px;border-radius:999px;background:rgba(27,130,86,.85)}
+.evtags span.no{background:rgba(176,58,46,.85)}
+.checks{display:grid;gap:8px;margin-top:8px}
+.chk{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:9px 14px;text-align:left;font-family:var(--head);font-size:19px;font-weight:700}
+.chk .box{width:24px;height:24px;border-radius:6px;border:2px solid var(--rule);flex:none;display:grid;place-items:center;font-size:15px;color:#fff}
+.chk .cue{font-family:var(--body);font-weight:400;font-size:14px;color:var(--ink-soft);display:block}
+.chk[aria-pressed="true"]{background:var(--mark-soft);border-color:#bfdccb}
+.chk[aria-pressed="true"] .box{background:var(--mark);border-color:var(--mark)}
+.chk .txt{filter:blur(7px);transition:filter .25s}
+.checks.shown .chk .txt{filter:none}
+.bigcount{font-family:var(--head);font-weight:800;font-size:84px;line-height:1;color:var(--mark)}
+
+/* SVG Diagrams */
+.svg-wrap{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:16px;overflow:hidden;box-shadow:0 2px 10px rgba(22,32,43,.04)}
+.svg-wrap svg{width:100%;height:auto;display:block}
+.seat-btn{cursor:pointer;transition:transform .2s,filter .2s}
+.seat-btn:hover{filter:brightness(1.06)}
+
+/* Decision Tree */
+.dtree{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:10px 0}
+.dtree .node{background:#fff;border:2px solid var(--rule);border-radius:14px;padding:16px;font-family:var(--head)}
+.dtree .node.trigger{background:var(--cool-soft);border-color:var(--cool)}
+.dtree .node.good{background:var(--mark-soft);border-color:var(--mark)}
+.dtree .node.bad{background:var(--no-soft);border-color:var(--no)}
+.dtree .arrow{display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:28px;color:var(--ink-soft)}
+.dtree b{display:block;font-size:21px;margin-bottom:4px}
+.dtree small{font-family:var(--body);font-size:15px;color:var(--ink-soft)}
+
+/* Progress bars */
+.pbar-list{display:grid;gap:12px}
+.pbar-row{display:grid;grid-template-columns:210px 1fr 64px;gap:12px;align-items:center;font-family:var(--head)}
+.pbar-row .lbl{font-weight:700;font-size:16px}
+.pbar-row .track{height:18px;background:var(--rule);border-radius:999px;overflow:hidden;position:relative}
+.pbar-row .fill-b{height:100%;border-radius:999px;transition:width 1s ease}
+.pbar-row .pct{font-family:var(--mono);font-size:15px;font-weight:700;text-align:right}
+
+/* Timeline */
+.tline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}
+.tline::before{content:"";position:absolute;top:24px;left:5%;right:5%;height:4px;background:var(--rule);z-index:0}
+.tnode{position:relative;z-index:1;text-align:center}
+.tnode .dot{width:48px;height:48px;border-radius:50%;background:#fff;border:3px solid var(--cool);color:var(--cool);font-family:var(--mono);font-weight:700;font-size:15px;display:grid;place-items:center;margin:0 auto 10px}
+.tnode.done .dot{background:var(--mark);border-color:var(--mark);color:#fff}
+.tnode.now .dot{background:var(--gain);border-color:var(--gain);color:#fff;box-shadow:0 0 0 6px var(--gain-soft)}
+.tnode h4{font-family:var(--head);font-size:17px;margin:0 0 4px}
+.tnode p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.35}
+
+/* drill */
+.drill{display:grid;gap:10px}
+.ditem{display:grid;grid-template-columns:36px 64px 1fr 1fr;gap:10px;align-items:center}
+.ditem .n{font-family:var(--head);color:var(--ink-soft)}
+.ditem .play{width:50px;height:42px;border-radius:10px;border:1px solid var(--rule);background:var(--cool-soft);color:var(--cool)}
+.opt{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 12px;font-family:var(--head);font-weight:700;font-size:17px;text-align:left}
+.opt.right{background:var(--mark-soft);border-color:var(--mark);color:var(--mark)}
+.opt.wrong{background:var(--no-soft);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.score{font-family:var(--head);font-size:18px;margin-top:10px;color:var(--ink-soft)}
+.reveal-t{font-family:var(--hand);font-size:21px;color:var(--gain);grid-column:3/5;margin-top:-6px;display:none}
+.ditem.done .reveal-t{display:block}
+
+/* scenes */
+.scenes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.scenes .photo{min-height:330px;cursor:pointer;border:0;text-align:left;padding:0;transition:transform .2s}
+.scenes .photo:hover{transform:translateY(-3px)}
+.scene-open{display:none}
+.scene-open.on{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.scene-open .photo{height:460px;align-self:start}
+.mission li{margin:5px 0;font-size:17px}
+.lines{display:grid;gap:7px;margin-top:8px}
+.line{background:var(--cool-soft);border:1px solid #c7d8e7;border-radius:12px;padding:7px 12px;font-family:var(--head);font-weight:700;font-size:18px;text-align:left}
+.line small{display:block;font-family:var(--body);font-weight:400;font-size:14px;color:var(--ink-soft)}
+.line.veil{filter:blur(6px)}
+
+/* fill */
+.fill{background:#fff;border:1px dashed var(--ink-soft);border-radius:14px;padding:18px 24px;font-family:var(--head);font-size:22px;line-height:1.8}
+.blank{display:inline-block;min-width:105px;border-bottom:3px solid var(--gain);text-align:center;color:transparent;transition:color .2s}
+.fill.reveal .blank{color:var(--gain)}
+.mem{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.mem .photo{min-height:420px}
+
+/* before / after */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+.ba .card{padding:20px 22px}
+.ba .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:inline-block;padding:2px 8px;border-radius:6px}
+.ba .before .lbl{background:var(--rule);color:var(--ink-soft)}
+.ba .after .lbl{background:var(--mark);color:#fff}
+.ba .big{font-family:var(--head);font-weight:800;font-size:26px;line-height:1.15;margin:6px 0 10px}
+.ba ul{margin:0;padding-left:20px;font-size:17px}
+.ba li{margin:5px 0}
+
+/* Evidence funnel */
+.evgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.evcard{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:14px;text-align:center;cursor:pointer;transition:transform .2s,border-color .2s}
+.evcard:hover{transform:translateY(-2px);border-color:var(--cool)}
+.evcard.have{background:var(--mark-soft);border-color:var(--mark)}
+.evcard.miss{background:var(--no-soft);border-color:var(--no)}
+.evcard svg{width:46px;height:46px;margin:0 auto 8px;display:block}
+.evcard b{font-family:var(--head);font-size:18px;display:block}
+.evcard small{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ============ LIVE SIMULATOR ============ */
+.slide.sala{max-width:none;padding:0;height:100%}
+#sala{position:relative;height:100%;min-height:600px;background:#0b0907;color:#fff;overflow:hidden;font-family:var(--head)}
+#sala .bg{position:absolute;inset:-20px;background-color:#1f2833;background-size:cover;background-position:center 40%;filter:brightness(.36) saturate(.75);transition:filter 1.5s}
+#sala .tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,rgba(0,0,0,0) 30%,rgba(0,0,0,.82));pointer-events:none}
+#sala .redflash{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,40,30,0) 30%,rgba(255,40,30,.5));opacity:0;pointer-events:none;z-index:2}
+#sala.alarm .redflash{animation:rf .5s 3}
+@keyframes rf{50%{opacity:1}}
+.shud{position:absolute;top:16px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:3;font-family:var(--mono);font-size:13px;letter-spacing:.1em}
+.shud .rec{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.shud .rec i{width:11px;height:11px;border-radius:50%;background:#ff3b30;animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+.shud .meta{opacity:.75;margin-top:4px}
+.calm{width:220px;text-align:right}
+.calm .l{opacity:.85}
+.calm .track{height:12px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px;border:1px solid rgba(255,255,255,.2)}
+.calm .track i{display:block;height:100%;width:10%;background:linear-gradient(90deg,#ff5a4e,#f5b041 50%,#34c759);background-size:220px 100%;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.calm .v{font-size:30px;font-weight:700;margin-top:2px}
+.reporter{position:absolute;top:84px;left:22px;width:min(540px,50%);z-index:3;background:rgba(10,14,18,.68);border:1px solid rgba(216,180,106,.38);border-radius:10px;padding:12px 16px;backdrop-filter:blur(4px)}
+.reporter .h{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--brass);margin-bottom:6px;display:flex;justify-content:space-between}
+.reporter .tx{font-family:var(--mono);font-size:15px;line-height:1.5;min-height:76px}
+.reporter .tx div{opacity:.5}
+.reporter .tx div:last-child{opacity:1;color:#fff}
+.reporter .tx .tag-ok{color:#9ff0c8}
+.phasebadge{position:absolute;right:22px;top:92px;z-index:3;background:rgba(216,180,106,.16);border:1px solid rgba(216,180,106,.5);color:var(--brass);font-family:var(--mono);font-size:12px;letter-spacing:.14em;padding:6px 12px;border-radius:8px;text-align:right}
+.whisper{position:absolute;left:50%;top:47%;transform:translate(-50%,-50%) scale(.9);opacity:0;z-index:4;text-align:center;transition:all .35s;pointer-events:none;width:90%}
+.whisper.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.whisper .k{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:#9ff0c8;margin-bottom:8px}
+.whisper .q{display:inline-block;background:rgba(27,130,86,.94);border:1px solid rgba(255,255,255,.35);padding:12px 26px;border-radius:999px;font-weight:800;font-size:32px;line-height:1.15;box-shadow:0 10px 40px rgba(27,130,86,.5)}
+.whisper .e{font-family:var(--body);font-style:italic;font-size:18px;margin-top:8px;text-shadow:0 2px 8px #000}
+.ssubs{position:absolute;left:6%;right:6%;bottom:84px;text-align:center;z-index:3}
+.ssubs .who{font-family:var(--mono);font-size:12px;letter-spacing:.14em;opacity:.7;margin-bottom:4px}
+.ssubs .c{font-weight:800;font-size:36px;line-height:1.12;text-shadow:0 3px 18px rgba(0,0,0,.9);min-height:44px}
+.ssubs .e{font-family:var(--body);font-style:italic;font-size:18px;opacity:.82;min-height:24px}
+.hint{position:absolute;left:22px;bottom:50px;z-index:4;font-family:var(--head);font-size:14px;background:rgba(0,0,0,.55);border:1px dashed rgba(255,255,255,.35);border-radius:8px;padding:5px 10px;max-width:48%}
+.hint b{color:var(--brass)}
+.sheard{position:absolute;left:22px;bottom:16px;font-family:var(--mono);font-size:12px;opacity:.75;z-index:3;max-width:45%}
+.sheard b{color:#9ff0c8}
+.src2{position:absolute;right:16px;bottom:14px;z-index:5;display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;max-width:55%}
+.src2 button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:999px;padding:6px 11px;font-family:var(--head);font-size:13px}
+.src2 button[aria-pressed="true"]{background:#fff;color:#000}
+.src2 button.mic[aria-pressed="true"]{background:#ff3b30;border-color:#ff3b30;color:#fff}
+#sala.clean .src2,#sala.clean .hint,#sala.clean .sheard{display:none}
+.sover{position:absolute;inset:0;display:none;place-items:center;z-index:8}
+.sover.on{display:grid}
+#rise{background:rgba(0,0,0,.78);text-align:center}
+#rise .t{font-weight:800;font-size:90px;letter-spacing:.01em;animation:zoom 1s ease-out}
+#rise .s{font-family:var(--mono);font-size:18px;letter-spacing:.28em;color:var(--brass);margin-top:8px}
+@keyframes zoom{from{transform:scale(1.4);opacity:0}to{transform:scale(1);opacity:1}}
+#finS{background:radial-gradient(ellipse at center,rgba(27,54,42,.97),rgba(8,12,10,.99));text-align:center;padding:24px}
+#finS .l1{font-family:var(--mono);font-size:16px;letter-spacing:.25em;color:#9ff0c8;opacity:0;transition:opacity .8s}
+#finS .l2{font-weight:800;font-size:54px;line-height:1.05;opacity:0;transform:translateY(14px);transition:all .9s .5s;max-width:940px;margin:12px auto 0}
+#finS .l3{font-family:var(--body);font-style:italic;font-size:22px;opacity:0;transition:all .9s 1.4s;margin-top:16px;color:rgba(255,255,255,.88)}
+#finS .l4{font-family:var(--mono);font-size:13px;letter-spacing:.14em;opacity:0;transition:all .9s 2.2s;margin-top:28px;color:rgba(255,255,255,.65)}
+#finS.on .l1,#finS.on .l2,#finS.on .l3,#finS.on .l4{opacity:1;transform:none}
+#finS .again{margin-top:24px;opacity:0;transition:opacity .6s 2.8s}
+#finS.on .again{opacity:1}
+
+/* vertical */
+body.vertical .bar,body.vertical footer{display:none}
+body.vertical main{background:#000;align-items:center}
+body.vertical .slide.sala{display:flex;justify-content:center;align-items:center}
+body.vertical #sala{height:100vh;width:calc(100vh * 9 / 16);max-width:100vw;min-height:0}
+body.vertical .shud{flex-direction:column}
+body.vertical .calm{width:100%;text-align:left}
+body.vertical .reporter{top:178px;width:auto;right:22px}
+body.vertical .reporter .tx{font-size:14px}
+body.vertical .phasebadge{display:none}
+body.vertical .calm .v{font-size:20px}
+body.vertical .whisper .q{font-size:24px}
+body.vertical .ssubs .c{font-size:26px}
+body.vertical .ssubs{bottom:175px}
+#sala.clean .ssubs{bottom:60px}
+body.vertical .src2{max-width:100%;left:12px;justify-content:center}
+body.vertical .hint,body.vertical .sheard{display:none}
+body.vertical #rise .t{font-size:56px}
+body.vertical #finS .l2{font-size:34px}
+
+footer{display:flex;align-items:center;gap:12px;padding:10px 22px;border-top:1px solid var(--rule);font-family:var(--head);font-size:15px}
+footer .prog{flex:1;height:4px;background:var(--rule);border-radius:2px;overflow:hidden}
+footer .prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.navb{border:1px solid var(--rule);background:#fff;border-radius:10px;padding:8px 16px;font-family:var(--head)}
+.count{color:var(--ink-soft);min-width:70px;text-align:center}
+
+@media (max-width:860px){
+  body{font-size:17px}
+  .slide{padding:20px 16px 30px}
+  h2{font-size:28px}
+  .g2,.g3,.g4,.recall,.scenes,.scene-open.on,.mem,.ba,.dtree,.evgrid,.tline{grid-template-columns:1fr}
+  .tline::before{display:none}
+  .dtree .arrow{transform:rotate(90deg)}
+  .pbar-row{grid-template-columns:130px 1fr 48px}
+  .ditem{grid-template-columns:28px 50px 1fr 1fr}
+  .ph .t{font-size:20px} .fill{font-size:18px}
+  .reporter{width:auto;right:22px} .phasebadge{display:none}
+  .ssubs .c{font-size:24px} .whisper .q{font-size:22px}
+}
+</style>
+</head>
+<body class="lang-en">
+
+<div class="bar">
+  <span class="who">Amirah <small>Public Defender · Clase 5 (Visual)</small></span>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="Idioma">
+    <button data-lang="en" aria-pressed="true">EN</button>
+    <button data-lang="both" aria-pressed="false">EN+ES</button>
+    <button data-lang="es" aria-pressed="false">ES</button>
+  </div>
+  <button class="pill" id="glossBtn" aria-pressed="false">Hide meaning</button>
+  <button class="pill" id="extraBtn" aria-pressed="false">+ Extra</button>
+  <button class="pill" id="clockBtn" aria-pressed="false">▶ Start</button>
+  <span class="clock" id="clock">00:00</span>
+</div>
+
+<main id="stage">
+
+<!-- 1 · Recuperación -->
+<section class="slide" data-min="0–4">
+  <div class="kicker"><span class="min">0–4</span> <span class="en">Warm-up</span><span class="es">Recuperación</span></div>
+  <h2><span class="en">Walk him through today's hearing. From memory.</span><span class="es">Explícale la audiencia de hoy. De memoria.</span></h2>
+  <div class="recall">
+    <div class="photo" data-img="1568092806323-8ec13dfa9b92">
+      <div class="cap"><div class="tag">26-CR-0814 · HALLWAY · 8:50 AM</div>
+        <div class="ttl"><span class="en">Mateo G. First hearing in 10 minutes.</span><span class="es">Mateo G. Primera audiencia en 10 minutos.</span></div>
+        <div class="evtags"><span>✓ Thursday 9:00 AM</span><span>✓ WhatsApp</span><span class="no">no promises</span></div></div>
+      <span class="credit">Photo: Unsplash</span>
+    </div>
+    <div>
+      <p class="lead" style="font-size:19px;margin-bottom:6px"><span class="en">I'm Mateo. Tell me what happens today, who decides bail, when I come back, and how you'll remind me.</span><span class="es">Yo soy Mateo. Dime qué pasa hoy, quién decide la fianza, cuándo regreso y cómo me lo vas a recordar.</span></p>
+      <div class="checks" id="recall">
+        <button class="chk" aria-pressed="false"><span class="box">✓</span><span><span class="cue">who he'll see</span><span class="txt">Hoy va a ver al juez.</span></span></button>
+        <button class="chk" aria-pressed="false"><span class="box">✓</span><span><span class="cue">who speaks</span><span class="txt">Usted no va a hablar. Yo voy a hablar.</span></span></button>
+        <button class="chk" aria-pressed="false"><span class="box">✓</span><span><span class="cue">bail / no promise</span><span class="txt">El juez va a decidir la fianza.</span></span></button>
+        <button class="chk" aria-pressed="false"><span class="box">✓</span><span><span class="cue">next date</span><span class="txt">Su próxima fecha es el jueves, a las nueve.</span></span></button>
+        <button class="chk" aria-pressed="false"><span class="box">✓</span><span><span class="cue">text reminder</span><span class="txt">Le voy a mandar un mensaje.</span></span></button>
+      </div>
+      <div class="ctrl"><button class="btn ghost" id="recallShow"><span class="en">Show the lines</span><span class="es">Mostrar las frases</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Reconocimiento -->
+<section class="slide" data-min="4–7">
+  <div class="kicker"><span class="min">4–7</span> <span class="en">What you already own</span><span class="es">Lo que ya es tuyo</span></div>
+  <h2><span class="en">Four classes in: <span id="recN">0</span> of 5, without notes.</span><span class="es">Cuatro clases después: <span id="recN2">0</span> de 5, sin notas.</span></h2>
+  <div class="grid g3" style="align-items:stretch">
+    <div class="card mark" style="text-align:center"><div class="bigcount" id="recBig">0/5</div><p style="margin:6px 0 0;font-size:17px"><span class="en">without help</span><span class="es">sin ayuda</span></p></div>
+    <div class="card"><h3><span class="en">No new grammar today</span><span class="es">Hoy no hay gramática nueva</span></h3><p style="margin:0;font-size:17px"><span class="en">Today is about flow, visual maps, and putting all 4 classes together under real pressure.</span><span class="es">Hoy es sobre fluidez, mapas visuales y juntar las 4 clases bajo presión real.</span></p></div>
+    <div class="card cool"><h3><span class="en">Visual journey</span><span class="es">Recorrido visual</span></h3><p style="margin:0;font-size:17px"><span class="en">You'll get a courtroom floor map, an evidence builder, a decision tree, and a live 10-step intake simulator.</span><span class="es">Tendrás un mapa de la sala, un panel de evidencia, un árbol de decisión y un simulador en vivo de 10 pasos.</span></p></div>
+  </div>
+  <div class="tline">
+    <div class="tnode done"><div class="dot">C1</div><h4><span class="en">Trial</span><span class="es">Prueba</span></h4><p><span class="en">Open &amp; calm</span><span class="es">Abrir y calmar</span></p></div>
+    <div class="tnode done"><div class="dot">C2</div><h4><span class="en">Class 2</span><span class="es">Clase 2</span></h4><p><span class="en">Numbers &amp; phone</span><span class="es">Números y teléfono</span></p></div>
+    <div class="tnode done"><div class="dot">C3</div><h4><span class="en">Class 3</span><span class="es">Clase 3</span></h4><p><span class="en">Charge &amp; evidence</span><span class="es">Cargo y evidencia</span></p></div>
+    <div class="tnode done"><div class="dot">C4</div><h4><span class="en">Class 4</span><span class="es">Clase 4</span></h4><p><span class="en">Court &amp; next date</span><span class="es">Corte y fecha</span></p></div>
+    <div class="tnode now"><div class="dot">C5</div><h4><span class="en">Today</span><span class="es">Hoy</span></h4><p><span class="en">Full meeting</span><span class="es">Reunión completa</span></p></div>
+  </div>
+  <div class="note" id="recNote"><span class="en">Tap the lines she says on slide 1. This updates by itself.</span><span class="es">Marca en la slide 1 las frases que dice. Esto se actualiza solo.</span></div>
+</section>
+
+<!-- 3 · GRÁFICO INTERACTIVO: Mapa de la sala -->
+<section class="slide" data-min="7–11">
+  <div class="kicker"><span class="min">7–11</span> <span class="en">Interactive courtroom map</span><span class="es">Mapa interactivo de la sala</span></div>
+  <h2><span class="en">Tap each seat. Explain who is who in Spanish.</span><span class="es">Toca cada lugar. Explica quién es quién en español.</span></h2>
+  <div class="grid g2" style="align-items:center">
+    <div class="svg-wrap">
+      <svg viewBox="0 0 600 380" role="img" aria-label="Mapa de la sala de corte">
+        <rect x="0" y="0" width="600" height="380" rx="12" fill="#FBFBF8"/>
+        <!-- Bench -->
+        <g class="seat-btn" data-role="judge">
+          <rect x="190" y="26" width="220" height="72" rx="10" fill="#6B4423"/>
+          <rect x="200" y="34" width="200" height="10" rx="3" fill="#D8B46A" opacity=".8"/>
+          <circle cx="300" cy="64" r="18" fill="#FBFBF8"/>
+          <text x="300" y="122" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#16202B">EL JUEZ / LA JUEZA</text>
+        </g>
+        <!-- Interpreter -->
+        <g class="seat-btn" data-role="interp">
+          <rect x="44" y="138" width="110" height="58" rx="10" fill="#E7EFF6" stroke="#2C5F8A" stroke-width="2.5"/>
+          <text x="99" y="172" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="14" fill="#2C5F8A">INTÉRPRETE</text>
+        </g>
+        <!-- Witness / Reporter -->
+        <g class="seat-btn" data-role="reporter">
+          <rect x="446" y="138" width="110" height="58" rx="10" fill="#DDE4EA" stroke="#5D6E7C" stroke-width="2"/>
+          <text x="501" y="172" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="13" fill="#5D6E7C">TAQUÍGRAFO</text>
+        </g>
+        <!-- Bar divider -->
+        <line x1="30" y1="228" x2="570" y2="228" stroke="#6B4423" stroke-width="5" stroke-dasharray="12 6"/>
+        <!-- Defense Table -->
+        <g class="seat-btn" data-role="defense">
+          <rect x="64" y="258" width="190" height="74" rx="10" fill="#E8F3ED" stroke="#1B8256" stroke-width="3"/>
+          <text x="159" y="290" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#1B8256">TÚ + TU CLIENTE</text>
+          <text x="159" y="312" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#1B8256">DEFENSA PÚBLICA</text>
+        </g>
+        <!-- Prosecution Table -->
+        <g class="seat-btn" data-role="fiscal">
+          <rect x="346" y="258" width="190" height="74" rx="10" fill="#FBEBE9" stroke="#B03A2E" stroke-width="3"/>
+          <text x="441" y="290" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="16" fill="#B03A2E">EL FISCAL</text>
+          <text x="441" y="312" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#B03A2E">PROSECUTOR</text>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <div class="card cool" id="seatCard" style="min-height:240px;display:flex;flex-direction:column;justify-content:center">
+        <div class="kicker" id="seatK">TAP ANY SEAT</div>
+        <h3 id="seatTitle" style="font-size:28px;margin-bottom:8px">El juez · El fiscal · Su abogada</h3>
+        <p id="seatDesc" style="margin:0 0 12px;font-size:18px;color:var(--ink-soft)"><span class="en">Click a part of the courtroom diagram to hear and practice the exact Spanish line you tell your client.</span><span class="es">Haz clic en un lugar del mapa para escuchar y practicar la frase exacta que le dices a tu cliente.</span></p>
+        <div class="hand" id="seatSay"></div>
+        <div class="ctrl"><button class="btn ghost" id="seatPlay" style="display:none">▶ Escuchar</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · GRÁFICO: Flujo visual de 4 tiempos -->
+<section class="slide" data-min="11–14">
+  <div class="kicker"><span class="min">11–14</span> <span class="en">The visual blueprint</span><span class="es">El flujo visual</span></div>
+  <h2><span class="en">Every first meeting follows this 4-step pipeline.</span><span class="es">Toda primera reunión sigue este flujo de 4 pasos.</span></h2>
+  <div class="svg-wrap" style="margin-bottom:14px">
+    <svg viewBox="0 0 1000 190" role="img" aria-label="Flujo de 4 pasos de la reunión">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#5D6E7C"/>
+        </marker>
+      </defs>
+      <!-- Step 1 -->
+      <rect x="12" y="20" width="215" height="145" rx="14" fill="#E7EFF6" stroke="#2C5F8A" stroke-width="2.5"/>
+      <text x="28" y="48" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#2C5F8A">01 · OPEN &amp; CALM</text>
+      <text x="28" y="78" font-family="Bricolage Grotesque,sans-serif" font-size="21" font-weight="800" fill="#16202B">Abrir y calmar</text>
+      <text x="28" y="106" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Soy su abogada</text>
+      <text x="28" y="128" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Número de teléfono</text>
+      <text x="28" y="150" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Tranquilo, estoy aquí</text>
+      <line x1="232" y1="92" x2="262" y2="92" stroke="#5D6E7C" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- Step 2 -->
+      <rect x="268" y="20" width="215" height="145" rx="14" fill="#FAEFE3" stroke="#B5651D" stroke-width="2.5"/>
+      <text x="284" y="48" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#B5651D">02 · THE CASE</text>
+      <text x="284" y="78" font-family="Bricolage Grotesque,sans-serif" font-size="21" font-weight="800" fill="#16202B">El caso</text>
+      <text x="284" y="106" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Su cargo es…</text>
+      <text x="284" y="128" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Tienen / No tienen</text>
+      <text x="284" y="150" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• ¿Qué espera?</text>
+      <line x1="488" y1="92" x2="518" y2="92" stroke="#5D6E7C" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- Step 3 -->
+      <rect x="524" y="20" width="215" height="145" rx="14" fill="#FBEBE9" stroke="#B03A2E" stroke-width="2.5"/>
+      <text x="540" y="48" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#B03A2E">03 · THE COURT</text>
+      <text x="540" y="78" font-family="Bricolage Grotesque,sans-serif" font-size="21" font-weight="800" fill="#16202B">La corte</text>
+      <text x="540" y="106" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Quién es quién</text>
+      <text x="540" y="128" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Usted no va a hablar</text>
+      <text x="540" y="150" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• El juez decide fianza</text>
+      <line x1="744" y1="92" x2="774" y2="92" stroke="#5D6E7C" stroke-width="3" marker-end="url(#arr)"/>
+      <!-- Step 4 -->
+      <rect x="780" y="20" width="208" height="145" rx="14" fill="#E8F3ED" stroke="#1B8256" stroke-width="2.5"/>
+      <text x="796" y="48" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#1B8256">04 · THE CLOSE</text>
+      <text x="796" y="78" font-family="Bricolage Grotesque,sans-serif" font-size="21" font-weight="800" fill="#16202B">El cierre</text>
+      <text x="796" y="106" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Próxima fecha</text>
+      <text x="796" y="128" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Repito: el jueves…</text>
+      <text x="796" y="150" font-family="Literata,serif" font-size="14" fill="#5D6E7C">• Mensaje WhatsApp</text>
+    </svg>
+  </div>
+  <div class="phrases">
+    <div class="ph"><button class="say" data-say="Primero, necesito su número de teléfono." aria-label="Escuchar">▶</button><span class="t"><b>Primero</b>, necesito su número de teléfono.</span><span class="g">Bridge 1 → Step 01</span></div>
+    <div class="ph"><button class="say" data-say="Ahora vamos a hablar de su caso." aria-label="Escuchar">▶</button><span class="t"><b>Ahora</b> vamos a hablar de su caso.</span><span class="g">Bridge 2 → Step 02</span></div>
+    <div class="ph key"><button class="say" data-say="Para terminar, repito la fecha." aria-label="Escuchar">▶</button><span class="t"><b>Para terminar</b>, repito la fecha.</span><span class="g">Bridge 3 → Step 04</span></div>
+  </div>
+</section>
+
+<!-- 5 · PANEL VISUAL: Evidencia interactiva -->
+<section class="slide" data-min="14–18">
+  <div class="kicker"><span class="min">14–18</span> <span class="en">Interactive evidence board</span><span class="es">Tablero interactivo de evidencia</span></div>
+  <h2><span class="en">Tap to toggle ✓ / ✗. Then tell the client what they have.</span><span class="es">Toca para cambiar ✓ / ✗. Luego dile al cliente qué tienen.</span></h2>
+  <div class="evgrid" id="evGrid"></div>
+  <div class="card mark" style="margin-top:16px;text-align:center">
+    <div class="kicker" style="justify-content:center"><span class="en">LIVE SENTENCE</span><span class="es">FRASE EN VIVO</span></div>
+    <div id="evSentence" style="font-family:var(--head);font-weight:800;font-size:26px;margin:4px 0">Tienen la cámara y el reporte. No tienen el laboratorio ni los testigos.</div>
+    <div class="ctrl" style="justify-content:center;margin-top:8px"><button class="btn ghost" id="evSayBtn">▶ Escuchar frase</button></div>
+  </div>
+</section>
+
+<!-- 6 · ÁRBOL DE DECISIÓN: Qué hacer cuando hay pánico -->
+<section class="slide" data-min="18–22">
+  <div class="kicker"><span class="min">18–22</span> <span class="en">Decision tree</span><span class="es">Árbol de decisión</span></div>
+  <h2><span class="en">When your client asks "¿Voy a salir hoy?" — choose the right branch.</span><span class="es">Cuando tu cliente pregunta "¿Voy a salir hoy?", elige la rama correcta.</span></h2>
+  <div class="dtree">
+    <div class="node trigger">
+      <div class="kicker" style="color:var(--cool)">CLIENT QUESTION</div>
+      <b>"¿Voy a salir hoy?"</b>
+      <small><span class="en">He is scared and wants a fast promise in front of his family.</span><span class="es">Tiene miedo y quiere una promesa rápida frente a su familia.</span></small>
+    </div>
+    <div class="arrow">→</div>
+    <div style="display:grid;gap:12px">
+      <div class="node good">
+        <div class="kicker" style="color:var(--mark)">✓ PROFESSIONAL BRANCH</div>
+        <b>"No puedo prometer nada. El juez va a decidir."</b>
+        <small><span class="en">Builds real trust. Protects your credibility with the client and the family.</span><span class="es">Genera confianza real. Protege tu credibilidad ante el cliente y la familia.</span></small>
+      </div>
+      <div class="node bad">
+        <div class="kicker" style="color:var(--no)">✗ EXPENSIVE MISTAKE</div>
+        <b>"Sí, va a salir hoy."</b>
+        <small><span class="en">Sounds like a guarantee. If the judge denies bail, trust is broken.</span><span class="es">Suena a garantía. Si el juez niega la fianza, se rompe la confianza.</span></small>
+      </div>
+    </div>
+  </div>
+  <div class="note cool"><span class="en">Same rule for bail: when they ask <b>"¿Cuánto es la fianza?"</b> → <b>"Es muy pronto. El juez va a decidir."</b></span><span class="es">La misma regla para la fianza: cuando preguntan <b>"¿Cuánto es la fianza?"</b> → <b>"Es muy pronto. El juez va a decidir."</b></span></div>
+</section>
+
+<!-- 7 · Drill integrador -->
+<section class="slide" data-min="22–26">
+  <div class="kicker"><span class="min">22–26</span> <span class="en">Mixed drill · Classes 1–4</span><span class="es">Drill integrador · Clases 1–4</span></div>
+  <h2><span class="en">Listen to the client. Pick the right defense-lawyer response.</span><span class="es">Escucha al cliente. Elige la respuesta correcta.</span></h2>
+  <div class="drill" id="drill"></div>
+  <div class="score" id="drillScore"></div>
+</section>
+
+<!-- 8 · Simulaciones completas -->
+<section class="slide" data-min="26–34">
+  <div class="kicker"><span class="min">26–34</span> <span class="en">Full simulations</span><span class="es">Simulaciones completas</span></div>
+  <h2><span class="en">Three complete cases. Pick one and run it start to finish.</span><span class="es">Tres casos completos. Elige uno y llévalo de principio a fin.</span></h2>
+  <div class="scenes" id="scenePick"></div>
+  <div class="scene-open" id="sceneOpen"></div>
+</section>
+
+<!-- 9 · SIMULADOR EN VIVO (10 PASOS) -->
+<section class="slide sala" data-min="34–46" id="salaSlide">
+  <div id="sala">
+    <div class="bg" data-img="1450101499163-c8848c66ca85"></div>
+    <div class="tint"></div>
+    <div class="redflash"></div>
+    <div class="shud">
+      <div><div class="rec"><i></i> LIVE INTAKE · 10-STEP FULL RUN</div><div class="meta">CASE 26-CR-0912 · ELENA V. · START TO FINISH</div></div>
+      <div class="calm"><div class="l">CLIENT · CONFIANZA</div><div class="track"><i id="calmBar"></i></div><div class="v" id="calmV">10%</div></div>
+    </div>
+    <div class="phasebadge" id="phaseBadge">01 · OPEN &amp; CALM</div>
+    <div class="reporter"><div class="h"><span>MEETING LOG · AMIRAH</span><span id="lineNo">STEP 0/10</span></div><div class="tx" id="tx"></div></div>
+    <div class="whisper" id="whisper"><div class="k" id="wK">● SHE SAYS</div><div class="q" id="wQ"></div><div class="e" id="wE"></div></div>
+    <div class="ssubs"><div class="who">CLIENT · ELENA V.</div><div class="c" id="sC"></div><div class="e" id="sE"></div></div>
+    <div class="hint" id="hint"></div>
+    <div class="sheard" id="sHeard"></div>
+    <div class="src2">
+      <button id="sStart">▶ Start meeting</button>
+      <button id="sNext">Next ␣</button>
+      <button id="sSaid">✓ Said (Enter)</button>
+      <button class="mic" id="sMic" aria-pressed="false">● Mic</button>
+      <button id="sVoice" aria-pressed="true">Client voice</button>
+      <button id="sSound" aria-pressed="true">Sound</button>
+      <button id="sClean">Clean (H)</button>
+      <button id="sVert">9:16 (V)</button>
+      <button id="sFull">Full (F)</button>
+      <button id="sReset">↺</button>
+    </div>
+    <div class="sover" id="rise"></div>
+    <div class="sover" id="finS">
+      <div>
+        <div class="l1">FIRST MEETING · 10/10 COMPLETE</div>
+        <div class="l2"><span class="en">She just ran a complete 10-step intake. Alone. In Spanish.</span><span class="es">Acaba de llevar una reunión completa de 10 pasos. Sola. En español.</span></div>
+        <div class="l3"><span class="en">Five classes ago: zero Spanish. Today: trust, clarity, and control.</span><span class="es">Hace cinco clases: cero español. Hoy: confianza, claridad y control.</span></div>
+        <div class="l4">SERIE AMIRAH · 5 DE 5 · JOSÉ V.</div>
+        <div class="again"><button class="btn ghost" id="sAgain" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)">↺ Take 2</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · De memoria -->
+<section class="slide" data-min="46–50">
+  <div class="kicker"><span class="min">46–50</span> <span class="en">From memory</span><span class="es">De memoria</span></div>
+  <h2><span class="en">Your pocket script for every first meeting.</span><span class="es">Tu guion de bolsillo para cada primera reunión.</span></h2>
+  <div class="mem">
+    <div class="photo" data-img="1573546007332-efae7003d8f5"><div class="cap"><div class="tag">POCKET CARD · CLASSES 1–5</div><div class="ttl"><span class="en">Say the whole meeting before revealing a word.</span><span class="es">Di la reunión entera antes de mostrar una palabra.</span></div></div><span class="credit">Photo: Unsplash</span></div>
+    <div>
+      <div class="fill" id="fill">
+        Hola, soy Amirah, su <span class="blank">abogada</span>.<br>
+        ¿Cuál es su <span class="blank">número</span> de teléfono?<br>
+        Su <span class="blank">cargo</span> es posesión de drogas.<br>
+        Tienen la <span class="blank">cámara</span>. No tienen el <span class="blank">laboratorio</span>.<br>
+        No puedo <span class="blank">prometer</span> nada. El juez va a <span class="blank">decidir</span>.<br>
+        Usted no va a <span class="blank">hablar</span>. Yo voy a hablar.<br>
+        Su próxima <span class="blank">fecha</span> es el jueves, a las nueve.<br>
+        Le voy a mandar un <span class="blank">mensaje</span>.
+      </div>
+      <div class="ctrl"><button class="btn" id="fillBtn"><span class="en">Reveal</span><span class="es">Mostrar</span></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRA · Ronda rápida -->
+<section class="slide" data-extra="1" data-min="extra">
+  <div class="kicker"><span class="extra">EXTRA</span> <span class="en">Speed round</span><span class="es">Ronda rápida</span></div>
+  <h2><span class="en">Say it in Spanish in under 5 seconds.</span><span class="es">Dilo en español en menos de 5 segundos.</span></h2>
+  <div class="grid g2" id="speedGrid" style="margin-top:12px"></div>
+</section>
+
+<!-- 11 · GRÁFICO DE PROGRESO: Antes y después -->
+<section class="slide" data-min="50–55">
+  <div class="kicker"><span class="min">50–55</span> <span class="en">Visual progress · Before &amp; After</span><span class="es">Progreso visual · Antes y después</span></div>
+  <h2><span class="en">Five classes in numbers: from 0% to running a full intake.</span><span class="es">Cinco clases en números: de 0% a llevar una reunión completa.</span></h2>
+  <div class="card" style="margin-bottom:16px">
+    <div class="pbar-list">
+      <div class="pbar-row"><span class="lbl">Open &amp; calm</span><div class="track"><div class="fill-b" style="width:95%;background:var(--mark)"></div></div><span class="pct">95%</span></div>
+      <div class="pbar-row"><span class="lbl">Phone &amp; numbers</span><div class="track"><div class="fill-b" style="width:90%;background:var(--cool)"></div></div><span class="pct">90%</span></div>
+      <div class="pbar-row"><span class="lbl">Charge &amp; evidence</span><div class="track"><div class="fill-b" style="width:88%;background:var(--gain)"></div></div><span class="pct">88%</span></div>
+      <div class="pbar-row"><span class="lbl">Court &amp; next date</span><div class="track"><div class="fill-b" style="width:85%;background:var(--mark)"></div></div><span class="pct">85%</span></div>
+      <div class="pbar-row"><span class="lbl">Full intake flow</span><div class="track"><div class="fill-b" style="width:92%;background:var(--cool)"></div></div><span class="pct">92%</span></div>
+    </div>
+  </div>
+  <div class="ba">
+    <div class="card before">
+      <span class="lbl"><span class="en">Before · Trial class</span><span class="es">Antes · Clase de prueba</span></span>
+      <div class="big"><span class="en">Zero Spanish.</span><span class="es">Cero español.</span></div>
+      <ul>
+        <li><span class="en">Needed an interpreter just to say hello</span><span class="es">Necesitaba intérprete solo para saludar</span></li>
+        <li><span class="en">Could not calm a panicked client</span><span class="es">No podía calmar a un cliente en pánico</span></li>
+        <li><span class="en">Could not explain charge, bail or dates</span><span class="es">No podía explicar cargo, fianza ni fechas</span></li>
+      </ul>
+    </div>
+    <div class="card after mark">
+      <span class="lbl"><span class="en">Today · Class 5</span><span class="es">Hoy · Clase 5</span></span>
+      <div class="big"><span class="en">One full client meeting.</span><span class="es">Una reunión completa.</span></div>
+      <ul>
+        <li><span class="en">Opens, gathers contact &amp; sets calm</span><span class="es">Abre, pide contacto y da calma</span></li>
+        <li><span class="en">Explains charge, evidence &amp; honest expectations</span><span class="es">Explica cargo, evidencia y expectativas honestas</span></li>
+        <li><span class="en">Guides the court process &amp; confirms WhatsApp</span><span class="es">Guía el proceso en la corte y confirma WhatsApp</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · Cierre y siguiente bloque -->
+<section class="slide" data-min="55–60">
+  <div class="kicker"><span class="min">55–60</span> <span class="en">Series 1 complete</span><span class="es">Serie 1 completa</span></div>
+  <h2><span class="en">Amirah handles the first meeting. What's next?</span><span class="es">Amirah domina la primera reunión. ¿Qué sigue?</span></h2>
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="card mark">
+      <h3><span class="en">✓ Block 1 · Mastered (Classes 1–5)</span><span class="es">✓ Bloque 1 · Dominado (Clases 1–5)</span></h3>
+      <p style="margin:0;font-size:17px"><span class="en">First meeting start to finish: open, numbers, calm, charge, evidence, expectations, courtroom roles, bail, next date &amp; text reminders.</span><span class="es">Primera reunión de principio a fin: apertura, números, calma, cargo, evidencia, expectativas, sala, fianza, próxima fecha y recordatorios.</span></p>
+    </div>
+    <div class="card cool">
+      <h3><span class="en">→ Block 2 · Optional (Classes 6–10)</span><span class="es">→ Bloque 2 · Opcional (Clases 6–10)</span></h3>
+      <p style="margin:0;font-size:17px"><span class="en">1) Talking to anxious families · 2) Jail visits · 3) Plea offers &amp; options · 4) Probation rules · 5) Full mock trial prep.</span><span class="es">1) Hablar con familias · 2) Visitas en cárcel · 3) Acuerdos (plea deals) · 4) Libertad condicional · 5) Simulación completa de juicio.</span></p>
+    </div>
+  </div>
+  <div class="note"><span class="en"><b>Takeaway:</b> You don't need perfect grammar to be an extraordinary advocate in Spanish. You need structure, calm, and honesty.</span><span class="es"><b>Para llevarte:</b> No necesitas gramática perfecta para ser una defensora extraordinaria en español. Necesitas estructura, calma y honestidad.</span></div>
+</section>
+
+</main>
+
+<footer>
+  <button class="navb" id="prev" aria-label="Anterior">←</button>
+  <span class="count" id="count">1 / 12</span>
+  <div class="prog"><i id="bar"></i></div>
+  <button class="navb" id="next" aria-label="Siguiente">→</button>
+</footer>
+
+<script>
+
+window.addEventListener('error', function(ev){
+  var main = document.getElementById('stage');
+  if(!main) return;
+  var box = document.getElementById('jsErrBox');
+  if(!box){
+    box = document.createElement('pre');
+    box.id = 'jsErrBox';
+    box.style.cssText = 'position:fixed;left:16px;right:16px;bottom:64px;z-index:9999;background:#fbe9e7;color:#8e1b13;border:2px solid #c62828;border-radius:10px;padding:12px 16px;font-size:13px;white-space:pre-wrap;font-family:monospace;';
+    document.body.appendChild(box);
+  }
+  box.textContent = 'JS Error: ' + (ev.message || ev) + ' (line ' + (ev.lineno || '?') + ')';
+  var firstSlide = document.querySelector('.slide');
+  if(firstSlide && !document.querySelector('.slide.on')) firstSlide.classList.add('on');
+});
+
+(function(){
+const body=document.body,$=id=>document.getElementById(id);
+const IMG=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1400&q=70`;
+document.querySelectorAll('[data-img]').forEach(el=>{el.style.backgroundImage=`url("${IMG(el.dataset.img)}")`;});
+const L=a=>`<span class="en">${a[0]}</span><span class="es">${a[1]}</span>`;
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+/* ---------- speech ---------- */
+let vES=null;
+function pickVoice(){const vs=(window.speechSynthesis&&speechSynthesis.getVoices())||[];
+  vES=vs.find(v=>/es-(MX|US)/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null;}
+if(window.speechSynthesis){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function say(t,rate,onend){if(!window.speechSynthesis){onend&&onend();return;}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=vES?vES.lang:'es-MX';if(vES)u.voice=vES;u.rate=rate||0.85;u.onend=()=>onend&&onend();u.onerror=()=>onend&&onend();speechSynthesis.speak(u);}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say);});
+
+/* ---------- nav ---------- */
+const all=[...document.querySelectorAll('.slide')];
+let extra=false,idx=0;
+const visible=()=>all.filter(s=>!(s.dataset.extra&&!extra));
+function show(){const v=visible();idx=Math.max(0,Math.min(idx,v.length-1));all.forEach(s=>{s.classList.remove('on');s.setAttribute('data-init','1');});v[idx].classList.add('on');
+  $('count').textContent=(idx+1)+' / '+v.length;$('bar').style.width=((idx+1)/v.length*100)+'%';$('stage').scrollTop=0;
+  if(v[idx].id!=='salaSlide')S.leave();}
+const go=d=>{idx+=d;show();};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+const onSala=()=>visible()[idx].id==='salaSlide';
+document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(onSala()&&S.key(e))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown')go(1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(-1);});
+
+/* ---------- bar ---------- */
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));body.classList.remove('lang-en','lang-es','lang-both');body.classList.add('lang-'+b.dataset.lang);});
+$('glossBtn').onclick=function(){const on=body.classList.toggle('hide-gloss');this.setAttribute('aria-pressed',on);this.textContent=on?'Show meaning':'Hide meaning';};
+$('extraBtn').onclick=function(){const cur=visible()[idx];extra=!extra;this.setAttribute('aria-pressed',extra);idx=Math.max(0,visible().indexOf(cur));show();};
+let t0=null,acc=0,timer=null;
+function tick(){const s=Math.floor((acc+(t0?Date.now()-t0:0))/1000);$('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('clock').classList.toggle('late',s>=3600);}
+$('clockBtn').onclick=function(){if(t0){acc+=Date.now()-t0;t0=null;clearInterval(timer);this.textContent='▶ Start';this.setAttribute('aria-pressed','false');}else{t0=Date.now();timer=setInterval(tick,500);this.textContent='❚❚ Pause';this.setAttribute('aria-pressed','true');}};
+
+/* ---------- recall ---------- */
+function recCount(){const n=document.querySelectorAll('#recall .chk[aria-pressed="true"]').length;$('recN').textContent=n;$('recN2').textContent=n;$('recBig').textContent=n+'/5';
+  if(n>=4)$('recNote').innerHTML='<span class="en">Ready for the full meeting. Normal route.</span><span class="es">Lista para la reunión completa. Ruta normal.</span>';
+  else if(n>=1&&n<3)$('recNote').innerHTML='<span class="en">Quick tune-up: practice "Usted no va a hablar / El juez va a decidir / Repito: el jueves" before the simulator.</span><span class="es">Ajuste rápido: repasa "Usted no va a hablar / El juez va a decidir / Repito: el jueves" antes del simulador.</span>';}
+document.querySelectorAll('#recall .chk').forEach(c=>c.onclick=()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')!=='true');recCount();});
+$('recallShow').onclick=()=>$('recall').classList.toggle('shown');
+
+/* ---------- interactive courtroom map ---------- */
+const ROLES={
+  judge:{k:'THE JUDGE',t:'el juez · la jueza',d:'The person who decides bail and sets the next court date.',s:'Él es el juez. El juez va a decidir la fianza.'},
+  interp:{k:'THE INTERPRETER',t:'el intérprete',d:'Translates everything spoken during the hearing.',s:'Él es el intérprete. Vamos a hablar con el intérprete.'},
+  reporter:{k:'COURT REPORTER',t:'el taquígrafo',d:'Records every word for the official transcript.',s:'Ella escribe todo lo que decimos.'},
+  defense:{k:'DEFENSE TABLE',t:'yo, su abogada',d:'Your seat and your client’s seat. You speak for him.',s:'Yo soy su abogada. Usted no va a hablar. Yo voy a hablar.'},
+  fiscal:{k:'THE PROSECUTOR',t:'el fiscal',d:'Represents the state. Not your client’s lawyer.',s:'Él es el fiscal. Él trabaja para el estado.'}
+};
+let curSeatSay='';
+document.querySelectorAll('.seat-btn').forEach(el=>el.onclick=()=>{
+  const r=ROLES[el.dataset.role];if(!r)return;
+  $('seatK').textContent=r.k;$('seatTitle').textContent=r.t;$('seatDesc').textContent=r.d;$('seatSay').textContent='“'+r.s+'”';
+  curSeatSay=r.s;$('seatPlay').style.display='inline-block';say(r.s,0.88);
+});
+$('seatPlay').onclick=()=>{if(curSeatSay)say(curSeatSay,0.88);};
+
+/* ---------- interactive evidence board ---------- */
+const EV=[
+  {id:'cam',label:'la cámara',en:'bodycam',have:true,ico:'<rect x="6" y="12" width="24" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><polygon points="30,17 40,12 40,30 30,25" fill="none" stroke="currentColor" stroke-width="2.5"/>'},
+  {id:'rep',label:'el reporte',en:'police report',have:true,ico:'<rect x="10" y="6" width="26" height="34" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="16" y1="15" x2="30" y2="15" stroke="currentColor" stroke-width="2.5"/><line x1="16" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="2.5"/><line x1="16" y1="29" x2="24" y2="29" stroke="currentColor" stroke-width="2.5"/>'},
+  {id:'lab',label:'el laboratorio',en:'lab results',have:false,ico:'<path d="M18 8h10M20 8v10l-9 16a3 3 0 0 0 2.6 4.5h18.8a3 3 0 0 0 2.6-4.5l-9-16V8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'},
+  {id:'wit',label:'los testigos',en:'witnesses',have:false,ico:'<circle cx="17" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 34c0-5 4-9 9-9s9 4 9 9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="31" cy="17" r="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M26 34c0-4 2.5-7 5-7 3 0 5 3 5 7" fill="none" stroke="currentColor" stroke-width="2.5"/>'}
+];
+function updateEvSentence(){
+  const yes=EV.filter(e=>e.have).map(e=>e.label);
+  const no=EV.filter(e=>!e.have).map(e=>e.label);
+  const p1=yes.length?'Tienen '+yes.join(' y ')+'.':'No tienen evidencia todavía.';
+  const p2=no.length?'No tienen '+no.join(' ni ')+'.':'Tienen toda la evidencia.';
+  $('evSentence').textContent=p1+' '+p2;
+}
+function renderEv(){
+  $('evGrid').innerHTML='';
+  EV.forEach(e=>{
+    const b=document.createElement('button');
+    b.className='evcard '+(e.have?'have':'miss');
+    b.innerHTML=`<svg viewBox="0 0 46 46" style="color:${e.have?'#1B8256':'#B03A2E'}">${e.ico}</svg><b>${e.label}</b><small>${e.have?'✓ TIENEN':'✗ NO TIENEN'} · ${e.en}</small>`;
+    b.onclick=()=>{e.have=!e.have;renderEv();updateEvSentence();};
+    $('evGrid').appendChild(b);
+  });
+}
+renderEv();updateEvSentence();
+$('evSayBtn').onclick=()=>say($('evSentence').textContent,0.88);
+
+/* ---------- drill ---------- */
+const D=[
+ ['¿Usted es la policía?','No, soy su abogada.','Sí, soy el fiscal.'],
+ ['Tengo mucho miedo, ¿voy a salir hoy?','No puedo prometer nada. El juez va a decidir.','Sí, va a salir hoy.'],
+ ['¿Qué evidencia tienen?','Tienen el reporte. No tienen la cámara.','Su próxima fecha es el martes.'],
+ ['¿Tengo que hablar con el juez?','Usted no va a hablar. Yo voy a hablar.','Sí, hable con el juez.'],
+ ['¿Cuándo tengo que regresar?','El jueves, a las nueve.','Le voy a dar la fianza.'],
+ ['¿Cómo me acuerdo de la fecha?','Le voy a mandar un mensaje.','No tenemos el laboratorio.']
+];
+let dR=0,dD=0;
+D.forEach(([s,ok,bad],i)=>{const row=document.createElement('div');row.className='ditem';row.innerHTML=`<span class="n">${i+1}</span>`;
+  const p=document.createElement('button');p.className='play';p.textContent='▶';p.setAttribute('aria-label','Escuchar');p.onclick=()=>say(s,0.85);row.appendChild(p);
+  (i%2?[bad,ok]:[ok,bad]).forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;
+    b.onclick=()=>{if(row.dataset.done)return;row.dataset.done=1;row.classList.add('done');dD++;
+      if(o===ok){b.classList.add('right');dR++;}else{b.classList.add('wrong');[...row.querySelectorAll('.opt')].find(x=>x.textContent===ok).classList.add('right');}
+      $('drillScore').textContent=dD+'/6 · '+dR+' ✓'+(dD===6?(dR>=5?' — Strong across all 4 classes':' — Review the missed beat on slide 4'):'');};row.appendChild(b);});
+  const r=document.createElement('span');r.className='reveal-t';r.textContent='Client: "'+s+'"';row.appendChild(r);$('drill').appendChild(row);});
+
+/* ---------- scenes ---------- */
+const SC=[
+ {img:'1543536833-6d65fcc64f66',tag:'FULL CASE A · VISITING ROOM · 10:00 AM',t:['Carlos M. · Drug possession','Carlos M. · Posesión de drogas'],
+  s:['First arrest. Bodycam exists, no lab results yet. Hearing is next Tuesday at 9:00 AM. He has WhatsApp.','Primer arresto. Hay cámara, pero no hay laboratorio todavía. La audiencia es el martes de la próxima semana a las 9:00 AM. Tiene WhatsApp.'],
+  m:[['Open, introduce yourself & ask for his phone number','Ábrela, preséntate y pide su número'],['State the charge, evidence (✓ bodycam, ✗ lab)','Di el cargo y la evidencia (✓ cámara, ✗ laboratorio)'],['Answer "¿Voy a salir?" honestly','Responde "¿Voy a salir?" con honestidad'],['Give Tuesday 9 AM + repeat + WhatsApp reminder','Da martes a las 9 + repite + recordatorio por WhatsApp']],
+  l:[['¿Usted es mi abogada?','Are you my lawyer?'],['Mi número es siete, uno, tres…','My number is 7-1-3…'],['¿Qué tienen contra mí?','What do they have against me?'],['¿Voy a salir hoy?','Am I getting out today?'],['¿El martes a las nueve? Sí, tengo WhatsApp.','Tuesday at nine? Yes, I have WhatsApp.']]},
+ {img:'1573546007332-efae7003d8f5',tag:'FULL CASE B · COURTHOUSE HALLWAY · 8:35 AM',t:['Ana R. · Driving without a license','Ana R. · Manejar sin licencia'],
+  s:['Hearing is in 25 minutes. Police report exists, no witnesses. She is terrified she has to speak to the judge. Next date will be Friday at 8:00 AM.','La audiencia es en 25 minutos. Hay reporte policial, no hay testigos. Tiene miedo de hablar con el juez. Próxima fecha: viernes a las 8:00 AM.'],
+  m:[['Calm her & tell her who is in the room','Cálmala y dile quién está en la sala'],['Tell her she won\'t speak, you will','Dile que ella no va a hablar, que hablas tú'],['Explain the charge & evidence','Explica el cargo y la evidencia'],['Close with Friday 8 AM + text reminder','Cierra con viernes a las 8 + mensaje']],
+  l:[['Tengo mucho miedo.','I\'m really scared.'],['¿Quién es el señor de negro?','Who is the man in black?'],['¿Tengo que hablar con él?','Do I have to talk to him?'],['¿Me van a poner una fianza?','Are they going to set bail?'],['Gracias, licenciada.','Thank you, counselor.']]},
+ {img:'1722548386999-defdc1677d3e',tag:'FULL CASE C · PHONE INTAKE · 6:15 PM',t:['Rosa calling about her son Luis','Rosa llama por su hijo Luis'],
+  s:['Arrested this afternoon. Charge: theft. They have store video, no police report yet. Court date is tomorrow at 9:00 AM.','Arrestado esta tarde. Cargo: robo. Tienen video de la tienda, aún no hay reporte. La corte es mañana a las 9:00 AM.'],
+  m:[['Open calmly & confirm her phone number','Abre con calma y confirma su número'],['Explain the charge & video evidence','Explica el cargo y el video'],['Answer "¿Cuánto es la fianza?" without promising','Responde "¿Cuánto es la fianza?" sin prometer'],['Give tomorrow 9 AM + promise a message','Da mañana a las 9 + promete un mensaje']],
+  l:[['¿Aló? ¿Hablo con la abogada de Luis?','Hello? Am I speaking with Luis\'s lawyer?'],['¿De qué lo acusan?','What are they accusing him of?'],['¿Cuánto es la fianza?','How much is bail?'],['¿Cuándo tiene que ir a la corte?','When does he have to go to court?'],['Gracias, espero su mensaje.','Thank you, I\'ll wait for your message.']]}
+];
+SC.forEach((s,i)=>{const b=document.createElement('button');b.className='photo';b.style.backgroundImage=`url("${IMG(s.img)}")`;b.innerHTML=`<div class="cap"><div class="tag">${s.tag}</div><div class="ttl">${L(s.t)}</div></div><span class="credit">Photo: Unsplash</span>`;b.onclick=()=>openScene(i);$('scenePick').appendChild(b);});
+function openScene(i){const s=SC[i];$('scenePick').style.display='none';
+  $('sceneOpen').innerHTML=`<div class="photo" style="background-image:url('${IMG(s.img)}')"><div class="cap"><div class="tag">${s.tag}</div><div class="ttl">${L(s.t)}</div></div><span class="credit">Photo: Unsplash</span></div>
+  <div><p style="margin:0 0 6px;font-size:17px">${L(s.s)}</p>
+  <div class="kicker" style="margin:8px 0 0"><span class="en">Your mission</span><span class="es">Tu misión</span></div>
+  <ul class="mission">${s.m.map(x=>`<li>${L(x)}</li>`).join('')}</ul>
+  <div class="kicker" style="margin:8px 0 0"><span class="en">Client lines (teacher: tap to reveal)</span><span class="es">Frases del cliente (profe: toca para mostrar)</span></div>
+  <div class="lines">${s.l.map(x=>`<button class="line veil">${x[0]}<small>${x[1]}</small></button>`).join('')}</div>
+  <div class="ctrl"><button class="btn ghost" id="scBack">← <span class="en">Other case</span><span class="es">Otro caso</span></button></div></div>`;
+  $('sceneOpen').classList.add('on');$('sceneOpen').querySelectorAll('.line').forEach(l=>l.onclick=()=>l.classList.toggle('veil'));
+  $('scBack').onclick=()=>{$('sceneOpen').classList.remove('on');$('scenePick').style.display='';};}
+
+/* ---------- fill / extra ---------- */
+$('fillBtn').onclick=()=>$('fill').classList.toggle('reveal');
+const SPEED=[
+ ['I\'m your lawyer.','Soy su abogada.'],
+ ['Don\'t speak. I\'ll speak.','No hable. Yo voy a hablar.'],
+ ['I can\'t promise anything.','No puedo prometer nada.'],
+ ['The judge will decide bail.','El juez va a decidir la fianza.'],
+ ['Your next date is Thursday at 9.','Su próxima fecha es el jueves, a las nueve.'],
+ ['I\'ll send you a message.','Le voy a mandar un mensaje.']
+];
+SPEED.forEach(([en,es])=>{const c=document.createElement('button');c.className='card';c.style.textAlign='left';
+  c.innerHTML=`<div style="font-size:16px;color:var(--ink-soft)">${en}</div><div class="hand" style="margin-top:4px;filter:blur(7px);transition:filter .2s">${es}</div>`;
+  c.onclick=()=>{const h=c.querySelector('.hand');const open=h.style.filter==='none';h.style.filter=open?'blur(7px)':'none';if(!open)say(es,0.9);};
+  $('speedGrid').appendChild(c);});
+
+/* =================== LIVE FULL MEETING (10 STEPS) =================== */
+const S=(function(){
+  const R=$('sala');
+  const BEATS=[
+    {phase:'01 · OPEN & CALM',c:['Hola… ¿usted es mi abogada? Tengo mucho miedo.','Hello… are you my lawyer? I\'m really scared.'],re:/abogada|tranquil|aqui|amirah/,a:['Hola, soy Amirah, su abogada. Tranquila, estoy aquí.','Hello, I\'m Amirah, your lawyer. Calm down, I\'m here.'],calm:10},
+    {phase:'01 · CONTACT',c:['Gracias. ¿Necesita mi teléfono?','Thank you. Do you need my phone number?'],re:/numero|telefono|si/,a:['Sí, ¿cuál es su número de teléfono?','Yes, what is your phone number?'],calm:9},
+    {phase:'02 · BRIDGE',c:['Es el siete, uno, tres, cinco, cinco, cuatro, uno.','It\'s 7-1-3-5-5-4-1.'],re:/ahora|caso|gracias/,a:['Gracias. Ahora vamos a hablar de su caso.','Thank you. Now we\'re going to talk about your case.'],calm:9},
+    {phase:'02 · THE CASE',c:['¿De qué me acusan? No entiendo nada.','What are they accusing me of? I don\'t understand anything.'],re:/cargo|posesion|drogas/,a:['Su cargo es posesión de drogas.','Your charge is drug possession.'],calm:10},
+    {phase:'02 · EVIDENCE',c:['¿Qué evidencia tienen?','What evidence do they have?'],re:/camara|laboratorio|tienen/,a:['Tienen la cámara del policía. No tienen el laboratorio.','They have the police bodycam. They don\'t have the lab results.'],calm:10},
+    {phase:'02 · EXPECTATIONS',c:['¿Voy a salir hoy? Por favor dígame.','Am I getting out today? Please tell me.'],re:/prometer|decidir|juez/,a:['No puedo prometer nada. El juez va a decidir.','I can\'t promise anything. The judge is going to decide.'],calm:10},
+    {phase:'03 · COURT ROLES',c:['¿Quiénes van a estar en la sala?','Who is going to be in the courtroom?'],re:/juez|fiscal|interprete/,a:['El juez, el fiscal y el intérprete.','The judge, the prosecutor, and the interpreter.'],calm:9},
+    {phase:'03 · WHO SPEAKS',c:['¿Tengo que hablar con el juez?','Do I have to talk to the judge?'],re:/no va a hablar|voy a hablar/,a:['Hoy en la audiencia, usted no va a hablar. Yo voy a hablar.','Today at the hearing, you won\'t speak. I\'ll speak.'],calm:10},
+    {phase:'04 · NEXT DATE',c:['¿Cuándo tengo que regresar?','When do I have to come back?'],re:/jueves|nueve|fecha|regresar/,a:['Su próxima fecha es el jueves, a las nueve.','Your next date is Thursday, at nine.'],calm:8},
+    {phase:'04 · REMINDER',c:['¿Cómo me voy a acordar? Yo trabajo mucho.','How am I going to remember? I work a lot.'],re:/mensaje|whatsapp|importante/,a:['Le voy a mandar un mensaje. Es muy importante venir a la corte.','I\'m going to send you a message. It\'s very important to come to court.'],calm:5}
+  ];
+  let bi=-1,awaiting=false,calm=10,sound=true,clientVoice=true,audio=null,rec=null,listening=false,busy=false,typingT=null,ended=false;
+  function ac(){if(!audio){try{audio=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audio&&audio.state==='suspended')audio.resume();return audio;}
+  function chime(){const a=ac();if(!a||!sound)return;[587.33,880].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*0.1;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.12,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);o.connect(g).connect(a.destination);o.start(t);o.stop(t+0.9);});}
+  function chord(){const a=ac();if(!a||!sound)return;[261.63,329.63,392,523.25].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*0.14;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.1,t+0.05);g.gain.exponentialRampToValueAtTime(0.0001,t+2.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+2.5);});}
+  function setCalm(v){calm=Math.max(0,Math.min(100,v));$('calmBar').style.width=calm+'%';$('calmV').textContent=Math.round(calm)+'%';R.querySelector('.bg').style.filter=`brightness(${0.3+calm/100*0.25}) saturate(${0.7+calm/300})`;}
+  function addTx(text,cls){const tx=$('tx');const d=document.createElement('div');d.className=cls||'';d.textContent=text;tx.appendChild(d);while(tx.children.length>3)tx.removeChild(tx.firstChild);}
+  function beat(i){bi=i;awaiting=false;busy=true;$('whisper').classList.remove('show');const b=BEATS[i];
+    $('phaseBadge').textContent=b.phase;$('lineNo').textContent=`STEP ${i+1}/${BEATS.length}`;
+    $('sC').textContent=b.c[0];$('sE').textContent=b.c[1];
+    addTx(`ELENA: ${b.c[0]}`);
+    const finish=()=>{busy=false;awaiting=true;$('hint').innerHTML='<b>HINT</b> · '+b.a[0];};
+    if(clientVoice){say(b.c[0],0.85,finish);setTimeout(()=>{if(busy)finish();},Math.max(2200,b.c[0].length*85));}else{finish();}}
+  function answer(src){if(!awaiting||bi<0)return;awaiting=false;const b=BEATS[bi];
+    $('wK').textContent=src==='voice'?'● HEARD · AMIRAH SAYS':'✓ AMIRAH SAYS';$('wQ').textContent=b.a[0];$('wE').textContent=b.a[1];$('whisper').classList.add('show');
+    addTx(`✓ AMIRAH: ${b.a[0]}`,'tag-ok');chime();setCalm(calm+b.calm);
+    $('hint').innerHTML='<b>NEXT</b> · Space';
+    if(bi===BEATS.length-1)setTimeout(finale,1600);}
+  function next(){if(busy||ended)return;if(awaiting){answer('tap');return;}if(bi<BEATS.length-1)beat(bi+1);}
+  function finale(){ended=true;stopMic();setCalm(100);$('whisper').classList.remove('show');chord();$('finS').classList.add('on');}
+  function reset(){clearInterval(typingT);if(window.speechSynthesis)speechSynthesis.cancel();bi=-1;awaiting=false;busy=false;ended=false;
+    $('tx').innerHTML='<div>— MEETING READY · 10 STEPS —</div>';$('lineNo').textContent='STEP 0/10';$('phaseBadge').textContent='01 · OPEN & CALM';
+    $('sC').textContent='';$('sE').textContent='';$('whisper').classList.remove('show');
+    ['rise','finS'].forEach(id=>$(id).classList.remove('on'));$('hint').innerHTML='<b>START</b> · press ▶ Start meeting';$('sHeard').innerHTML='';setCalm(10);}
+  function start(){ac();reset();busy=true;const o=$('rise');o.innerHTML='<div><div class="t">MEETING 01</div><div class="s">10 STEPS · EN ESPAÑOL</div></div>';o.classList.add('on');
+    setTimeout(()=>{o.classList.remove('on');busy=false;beat(0);},1900);}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  function startMic(){if(!SR){$('sHeard').innerHTML='Voice recognition not available here. Use Enter / ✓ Said.';return;}
+    rec=new SR();rec.lang='es-MX';rec.continuous=true;rec.interimResults=true;listening=true;$('sMic').setAttribute('aria-pressed','true');
+    rec.onresult=ev=>{let t='';for(let i=ev.resultIndex;i<ev.results.length;i++)t+=ev.results[i][0].transcript;$('sHeard').innerHTML='<b>●</b> '+t;
+      if(awaiting&&bi>=0&&BEATS[bi].re.test(norm(t)))answer('voice');};
+    rec.onerror=e=>{if(e.error==='not-allowed'){$('sHeard').innerHTML='Microphone blocked. Use Enter / ✓ Said.';listening=false;$('sMic').setAttribute('aria-pressed','false');}};
+    rec.onend=()=>{if(listening){try{rec.start();}catch(e){}}};try{rec.start();}catch(e){}}
+  function stopMic(){listening=false;$('sMic').setAttribute('aria-pressed','false');if(rec){try{rec.stop();}catch(e){}}}
+  $('sStart').onclick=start;$('sNext').onclick=next;$('sSaid').onclick=()=>answer('tap');
+  $('sMic').onclick=()=>{listening?stopMic():startMic();};
+  $('sVoice').onclick=function(){clientVoice=!clientVoice;this.setAttribute('aria-pressed',clientVoice);};
+  $('sSound').onclick=function(){sound=!sound;this.setAttribute('aria-pressed',sound);};
+  $('sClean').onclick=()=>R.classList.toggle('clean');
+  $('sVert').onclick=()=>body.classList.toggle('vertical');
+  $('sFull').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen();};
+  $('sReset').onclick=()=>{stopMic();reset();};
+  $('sAgain').onclick=()=>start();
+  reset();
+  return{leave(){stopMic();clearInterval(typingT);body.classList.remove('vertical');},
+    key(e){const k=e.key;
+      if(k===' '){e.preventDefault();if(bi<0&&!busy&&!ended)start();else next();return true;}
+      if(k==='Enter'){e.preventDefault();answer('tap');return true;}
+      if(k==='h'||k==='H'){R.classList.toggle('clean');return true;}
+      if(k==='v'||k==='V'){body.classList.toggle('vertical');return true;}
+      if(k==='f'||k==='F'){$('sFull').click();return true;}
+      if(k==='m'||k==='M'){$('sMic').click();return true;}
+      if(k==='Escape'&&body.classList.contains('vertical')){body.classList.remove('vertical');return true;}
+      return false;}};
+})();
+
+show();
+})();
+</script>
+</body>
+</html>
